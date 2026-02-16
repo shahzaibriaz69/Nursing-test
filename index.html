@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abdominal Assessment Exam</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #008080;
+            /* Teal */
+            --secondary: #48C9B0;
+            /* Light Teal */
+            --accent: #E74C3C;
+            /* Coral Red */
+            --bg-body: #F4F7F6;
+            --text-dark: #2C3E50;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 40px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .paper-container {
+            background: var(--white);
+            max-width: 900px;
+            width: 100%;
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Decorative Background Circles */
+        .paper-container::before {
+            content: "";
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 200px;
+            height: 200px;
+            background: var(--secondary);
+            opacity: 0.1;
+            border-radius: 50%;
+        }
+
+        /* Header Styling */
+        .header {
+            text-align: center;
+            border-bottom: 3px solid var(--primary);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: var(--primary);
+            margin: 0;
+            font-size: 2.2em;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .exam-meta {
+            display: flex;
+            justify-content: space-between;
+            background: #E8F6F3;
+            padding: 15px 25px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        /* Section Titles */
+        .section-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            margin-top: 40px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0, 128, 128, 0.2);
+        }
+
+        .section-header span {
+            background: rgba(255, 255, 255, 0.2);
+            width: 30px;
+            height: 30px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin-right: 15px;
+            font-size: 0.9em;
+        }
+
+        /* Question Styling */
+        .question-box {
+            margin: 25px 0;
+            padding-left: 10px;
+            border-left: 4px solid #D5DBDB;
+            transition: all 0.3s ease;
+        }
+
+        .question-box:hover {
+            border-left-color: var(--secondary);
+            padding-left: 15px;
+        }
+
+        .question-text {
+            font-size: 1.05em;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .marks-badge {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: 700;
+            margin-left: 10px;
+        }
+
+        .sub-list {
+            list-style-type: circle;
+            color: #566573;
+            margin-top: 10px;
+        }
+
+        /* Utility Buttons */
+        .controls {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: 0.3s;
+        }
+
+        .btn-print {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-print:hover {
+            background: #006666;
+            transform: translateY(-2px);
+        }
+
+        @media print {
+
+            .controls,
+            .paper-container::before {
+                display: none;
+            }
+
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .paper-container {
+                box-shadow: none;
+                border-radius: 0;
+                width: 100%;
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="controls">
+        <button class="btn btn-print" onclick="window.print()">Print Paper</button>
+    </div>
+
+    <div class="paper-container">
+        <div class="header">
+            <h1>Clinical Skills Assessment</h1>
+            <p style="color: #7F8C8D; margin-top: 5px;">Subject: Abdominal Physical Examination (Level III)</p>
+        </div>
+
+        <div class="exam-meta">
+            <span>Time: 180 Minutes</span>
+            <span>Passing Grade: 70%</span>
+            <span>Max Score: 100</span>
+        </div>
+
+        <div class="section-header"><span>01</span> Anatomy & Core Sequences</div>
+
+        <div class="question-box">
+            <div class="question-text">1. Explain the correct sequence of abdominal examination and justify why it
+                differs from other physical assessments. <span class="marks-badge">5 pts</span></div>
+        </div>
+
+        <div class="question-box">
+            <div class="question-text">2. Describe the anatomical boundaries of the four abdominal quadrants and list
+                the major organs in each. <span class="marks-badge">10 pts</span></div>
+        </div>
+
+        <div class="question-box">
+            <div class="question-text">3. Differentiate between abdominal quadrants and the nine regions in clinical
+                assessment. <span class="marks-badge">8 pts</span></div>
+        </div>
+
+        <div class="section-header"><span>02</span> Advanced Inspection & Palpation</div>
+
+        <div class="question-box">
+            <div class="question-text">4. Describe the specific inspection findings that should be assessed, including:
+                <span class="marks-badge">12 pts</span>
+            </div>
+            <ul class="sub-list">
+                <li>Contour changes (Scaphoid vs. Protuberant)</li>
+                <li>Visible abdominal veins (Caput Medusae)</li>
+                <li>Abdominal symmetry and umbilical abnormalities</li>
+            </ul>
+        </div>
+
+        <div class="question-box">
+            <div class="question-text">5. Differentiate between light and deep palpation. Discuss signs suggesting
+                abdominal inflammation like guarding and rigidity. <span class="marks-badge">10 pts</span></div>
+        </div>
+
+        <div class="question-box">
+            <div class="question-text">6. Explain the clinical importance of rebound tenderness and "referred pain" with
+                specific examples. <span class="marks-badge">10 pts</span></div>
+        </div>
+
+        <div class="section-header"><span>03</span> Special Clinical Findings</div>
+
+        <div class="question-box">
+            <div class="question-text">7. Discuss the assessment and interpretation of bowel sounds. Define hyperactive
+                vs. hypoactive sounds. <span class="marks-badge">10 pts</span></div>
+        </div>
+
+        <div class="question-box">
+            <div class="question-text">8. Explain the clinical assessment of the following pathologies: <span
+                    class="marks-badge">20 pts</span></div>
+            <ul class="sub-list">
+                <li>Hepatomegaly (Liver enlargement)</li>
+                <li>Splenomegaly (Spleen enlargement)</li>
+                <li>Ascites (Fluid accumulation)</li>
+                <li>Acute Appendicitis (McBurney's Point)</li>
+            </ul>
+        </div>
+
+        <div class="question-box">
+            <div class="question-text">9. Describe warning signs during abdominal examination that require immediate
+                surgical intervention. <span class="marks-badge">15 pts</span></div>
+        </div>
+
+        <div
+            style="text-align: center; margin-top: 60px; color: #BDC3C7; font-size: 0.9em; border-top: 1px dashed #BDC3C7; padding-top: 20px;">
+            STRICTLY CONFIDENTIAL • MEDIC-EDU EXAMINATION BOARD 2026
+        </div>
+    </div>
+
+</body>
+
+</html>
